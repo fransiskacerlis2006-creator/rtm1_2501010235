@@ -1,49 +1,132 @@
-# Proyek Kunjungan Wisata Bali — dari Data Mentah sampai Dataset Final
+# rtml_2501010235
+Proyek akuisisi data destinasi wisata di Bali menggunakan OpenStreetMap API (Overpass API). Dataset berisi 553 record dan 6 kolom, meliputi nama destinasi, jenis wisata, jenis objek, latitude, longitude, dan sumber data.
+# AKUISISI DATA DESTINASI WISATA BALI MENGGUNAKAN OPENSTREETMAP API
 
-BIFP-243 Akuisisi dan Manajemen Data · Program Studi Informatika INSTIKI
-Dosen: Dr. I Gede Totok Suryawan, S.Kom., M.T. · @igets.suryawan
+## A. Identitas Mahasiswa
 
-> Seluruh data dalam proyek ini adalah **data contoh fiktif** untuk praktikum (tidak memuat data pribadi).
+| Keterangan | Identitas |
+|---|---|
+| Nama | Fransiska Cerlis Oda |
+| Program Studi | Informatika |
+| Angkatan | 2025 |
+| Mata Kuliah | Akuisisi dan Manajemen Data |
+| NIM | Tercantum dalam `docs/provenance.json` |
 
-## Kondisi awal proyek
-Di awal, hanya `data/raw/` yang berisi data. Folder lain masih kosong dan akan terisi saat notebook dijalankan **berurutan**.
+## B. Deskripsi Proyek
 
-```
-Proyek_Kunjungan_Wisata_Bali/
+Proyek ini merupakan kegiatan akuisisi data destinasi wisata di Bali dengan memanfaatkan OpenStreetMap melalui Overpass API.
+
+Tujuan proyek ini adalah mengumpulkan data tempat wisata di wilayah Bali, kemudian mengolahnya menjadi dataset berbentuk CSV menggunakan Python di Google Colab.
+
+## C. Sumber Data
+
+- Nama sumber: OpenStreetMap
+- API: Overpass API
+- Website: https://www.openstreetmap.org/
+- Endpoint API: https://overpass-api.de/api/interpreter
+- Lisensi: Open Database License (ODbL)
+- Atribusi: © OpenStreetMap contributors
+
+## D. Metode Akuisisi Data
+
+Pengambilan data dilakukan menggunakan metode API dengan bahasa pemrograman Python melalui Google Colab.
+
+Data diperoleh menggunakan HTTP POST request ke Overpass API dengan wilayah pencarian Bali.
+
+Kategori objek wisata yang diambil:
+1. Attraction
+2. Viewpoint
+3. Museum
+4. Gallery
+5. Zoo
+6. Theme Park
+
+## E. Hasil Akuisisi Data
+
+Hasil pengambilan dan pengolahan data:
+
+- Jumlah objek mentah dari API: 756 objek.
+- Jumlah record setelah pengolahan: 553 record.
+- Jumlah kolom dataset: 6 kolom.
+- Format data mentah: JSON.
+- Format dataset: CSV.
+
+## F. Penjelasan Kolom Dataset
+
+| No. | Nama Kolom | Keterangan |
+|---|---|---|
+| 1 | nama_destinasi | Nama tempat wisata |
+| 2 | jenis_wisata | Kategori wisata |
+| 3 | jenis_objek | Jenis objek OpenStreetMap |
+| 4 | latitude | Koordinat garis lintang |
+| 5 | longitude | Koordinat garis bujur |
+| 6 | sumber_data | Sumber data destinasi |
+
+## G. Pemeriksaan Kualitas Data
+
+Pemeriksaan dilakukan untuk mengetahui:
+- Data kosong (missing values).
+- Data duplikat berdasarkan seluruh kolom.
+- Jumlah baris dan kolom.
+- Distribusi kategori wisata.
+
+Hasil pemeriksaan menunjukkan:
+- Jumlah record: 553.
+- Jumlah kolom: 6.
+- Tidak terdapat nilai kosong.
+- Tidak ditemukan baris duplikat secara keseluruhan.
+
+## H. Etika dan Lisensi Data
+
+Pengambilan data memperhatikan penggunaan sumber data publik, lisensi, dan atribusi OpenStreetMap.
+
+Hal-hal yang diperhatikan:
+- Menggunakan sumber data publik.
+- Mencantumkan lisensi ODbL dan atribusi OpenStreetMap.
+- Menggunakan User-Agent yang mencantumkan identitas tugas dan email kampus.
+- Pengambilan data dilakukan dengan satu request.
+- Tidak menggunakan API key atau kata sandi.
+
+## I. Struktur Folder
+
+```text
+rtm1_<NIM>/
+│
+├── notebooks/
+│   └── akuisisi_openstreetmap_bali.ipynb
+│
 ├── data/
-│   ├── raw/          transaksi_wisata_raw_2026-12-11.csv   (69 baris, kotor, READ-ONLY)
-│   │                 transaksi_wisata_raw_2026-12-11.provenance.json
-│   │                 event_budaya_latihan.csv              (data latihan)
-│   ├── interim/      ← diisi 08_cleaning
-│   ├── processed/    ← diisi 09_transformasi
-│   └── final/        ← diisi 10_dataset_final dan 11_sqlite
-├── docs/             erd_contoh.png (+ dokumentasi yang dibuat notebook)
-├── src/              01_skema.sql … 04_query_analitik.sql
-├── notebooks/        08_cleaning → 09_transformasi → 10_dataset_final → 11_sqlite
-├── reports/figures/
-└── logs/
+│   └── raw/
+│       ├── openstreetmap_bali_20261114.json
+│       └── openstreetmap_bali_20261114.csv
+│
+├── docs/
+│   ├── provenance.json
+│   └── data_ethics_checklist.csv
+│
+└── README.md
 ```
 
-## Urutan menjalankan
+## J. Perangkat yang Digunakan
 
-| No | Notebook | Masukan | Keluaran utama |
-|---|---|---|---|
-| 1 | `08_cleaning.ipynb` | `data/raw/transaksi_wisata_raw_2026-12-11.csv` | `data/interim/transaksi_bersih.csv` (60 baris), `docs/cleaning_log.csv` |
-| 2 | `09_transformasi.ipynb` | `data/interim/transaksi_bersih.csv` | `data/processed/transaksi_transformed.csv` (26 kolom), wide/long, `docs/mapping_kategori.json`, `docs/scaler_params.json` |
-| 3 | `10_dataset_final.ipynb` | `data/processed/transaksi_transformed.csv` | `data/final/dataset_kunjungan_wisata_v1.0.0.csv` & `v1.0.1.csv`, `docs/data_dictionary.csv`, `docs/metadata.json`, `docs/CHANGELOG.md` |
-| 4 | `11_sqlite.ipynb` | `data/final/dataset_kunjungan_wisata_v1.0.1.csv` | `data/final/kunjungan_wisata.db`, `docs/hasil_uji_constraint.csv` |
+- Python
+- Google Colab
+- Requests
+- Pandas
+- JSON
+- OpenStreetMap Overpass API
+- GitHub
 
-Notebook sudah berisi contoh output hasil eksekusi, sehingga hasil Anda bisa dicocokkan.
+## K. Cara Menjalankan
 
-## Menjalankan di Google Colab + Google Drive
-1. Ekstrak ZIP, lalu unggah folder `Proyek_Kunjungan_Wisata_Bali` ke Google Drive, misalnya ke `My Drive/DAM/`.
-2. Di Drive, klik kanan notebook → **Open with → Google Colaboratory**.
-3. Pada sel **Langkah 0**, sesuaikan `FOLDER_PROYEK` (contoh: `/content/drive/MyDrive/DAM/Proyek_Kunjungan_Wisata_Bali`), jalankan, dan izinkan akses Drive.
-4. Jalankan sel berikutnya berurutan. Hasil langsung tersimpan di Drive.
+1. Buka file notebook menggunakan Google Colab.
+2. Pastikan koneksi internet tersedia.
+3. Periksa dan sesuaikan email kampus pada bagian User-Agent.
+4. Jalankan setiap sel kode secara berurutan.
+5. Data hasil akuisisi akan disimpan dalam folder `data/raw`.
 
-Di Jupyter/Anaconda/VS Code: buka notebook dari folder `notebooks/`. Sel Langkah 0 tidak berpengaruh di luar Colab.
+## L. Kesimpulan
 
-## Aturan
-- `data/raw/` **tidak boleh diedit atau ditimpa**. Checksum di berkas provenance dipakai untuk membuktikannya.
-- Jangan menulis API key atau password di notebook.
-- Nama berkas: huruf kecil, garis bawah, tanggal `YYYY-MM-DD` untuk data mentah, nomor versi `vX.Y.Z` untuk dataset final.
+Melalui proyek ini, berhasil diperoleh dataset destinasi wisata Bali sebanyak 553 record dengan 6 kolom. Data diperoleh dari OpenStreetMap melalui Overpass API dan diolah menggunakan Python di Google Colab.
+
+Proyek ini memberikan pengalaman dalam proses pengambilan, pengolahan, pemeriksaan, dan penyimpanan data untuk keperluan pembelajaran.
